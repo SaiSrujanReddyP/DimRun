@@ -1,0 +1,16 @@
+# User configuration file
+# Se2-LoFTR
+# SE(2)-equivariant LoFTR variant
+
+general:
+  tile_size: (1000, 1000)
+  geom_verification: ransac
+  min_inliers_per_pair: 10
+  min_inlier_ratio_per_pair: 0.05
+  gv_threshold: 1
+
+extractor:
+  name: "no_extractor"
+
+matcher:
+  name: "se2loftr"

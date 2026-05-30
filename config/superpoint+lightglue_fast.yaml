@@ -1,0 +1,27 @@
+# User configuration file
+# SuperPoint + LightGlue Fast
+# Fast variant with NetVLAD retrieval
+
+general:
+  tile_size: (2400, 2000)
+  geom_verification: MAGSAC
+  min_inliers_per_pair: 10
+  min_inlier_ratio_per_pair: 0.15
+  gv_threshold: 1
+  retrieval: netvlad  # Enable NetVLAD for fast retrieval
+
+extractor:
+  name: "superpoint"
+  max_keypoints: 2000
+  nms_radius: 4
+  keypoint_threshold: 0.005
+  remove_borders: 4
+  fix_sampling: False
+
+matcher:
+  name: "lightglue"
+  flash: True
+  mp: True  # Enable mixed precision for speed
+  depth_confidence: 0.90  # Lower for faster processing
+  width_confidence: 0.95
+  filter_threshold: 0.15
